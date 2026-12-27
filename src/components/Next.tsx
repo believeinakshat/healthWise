@@ -4,7 +4,7 @@ import { useState } from "react";
 import type { Answers, StepId } from "@/lib/answers";
 import { CHECKS, leftIn, outcomeOf, peopleIn, type Check, type Outcome, type Step } from "@/lib/checks";
 
-function nameOf({ id, change }: Step, metric: boolean) {
+export function nameOf({ id, change }: Step, metric: boolean) {
   switch (id) {
     case "active": return "Be active for more than 30 minutes every day";
     case "greens": return "Eat fruit or vegetables every day";

@@ -43,7 +43,7 @@ npm run typecheck
 npm run lint
 ```
 
-`npm run export -- ../Portfolio/public/healthwise` builds plain files and copies them into another website.
+`npm run export -- ../Portfolio/public/healthwise` builds plain files and copies them into another website. Adding `?card` to the address shows a small game instead of the full page, for embedding.
 
 ## Project layout
 
