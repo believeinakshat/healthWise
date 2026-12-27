@@ -1,91 +1,98 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
-body {
-  font-family: Arial, Helvetica, sans-serif;
+/* Palette: navy #27425B, blue #5376D7, magenta #FF00FF, pink #F390C7, sand #F3E2B9, mint #BBF1D1, violet #A981F3.
+   Magenta is only used for thin edges and small marks. Links and text use navy or a darker blue, so they stay readable. */
+:root {
+  color-scheme: light;
+  --page: #e8e4f7; --ink: #27425b; --muted: #44596f; --logo: #5376d7; --mark: #27425b; --link: #3450a8;
+  --clay: #f8f6ff; --up: #ffffff; --sunk: #cdb8f8; --sunk-ink: #27425b; --groove: #d9d2ef;
+  --lit: #ffffff; --dim: #a981f340; --sunk-lit: #ffffff80; --sunk-dim: #6d4fae73; --drop: #6d5a9e40; --drop-near: #6d5a9e2e;
+  --fill-colour: #5376d7; --knob: #ffffff; --line: #27425b1f;
+  --bead: #bbf1d1; --bead-dim: #6fbf93; --yes: #f390c7; --yes-dim: #cf4f98; --yes-edge: #ff00ff; --maybe: #fbdcec; --top: #a981f3;
+  --main: #27425b; --main-lit: #6f8fae8c; --main-dim: #0b1a2999; --on-main: #ffffff; --warn: #f3e2b9; --warn-lit: #fffaf0; --warn-dim: #c9a45c8c;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #17263a; --ink: #f5f6fc; --muted: #c3d0de; --logo: #f390c7; --mark: #bbf1d1; --link: #b9c8f8;
+  --clay: #294360; --up: #37547a; --sunk: #14233a; --sunk-ink: #bbf1d1; --groove: #1a2d45;
+  --lit: #ffffff24; --dim: #00000059; --sunk-lit: #ffffff14; --sunk-dim: #000000b3; --drop: #00000066; --drop-near: #0000004d;
+  --fill-colour: #a981f3; --knob: #f5f6fc; --line: #f5f6fc26;
+  --bead: #6fae92; --bead-dim: #3d7560; --yes: #f390c7; --yes-dim: #b8437f; --yes-edge: #ff00ff; --maybe: #7d5a83; --top: #a981f3;
+  --main: #bbf1d1; --main-lit: #ffffffb3; --main-dim: #4f9a7499; --on-main: #1b2f42; --warn: #ecd9ab; --warn-lit: #fff6de; --warn-dim: #a8824099;
 }
 
 @layer base {
-  :root {
-    /* Light Theme Colors */
-    --background: 0 0% 93%; /* Light Grey #EEEEEE */
-    --foreground: 0 0% 3.9%; /* Default Black */
-    --card: 0 0% 100%; /* White */
-    --card-foreground: 0 0% 3.9%; /* Default Black */
-    --popover: 0 0% 100%; /* White */
-    --popover-foreground: 0 0% 3.9%; /* Default Black */
-    --primary: 174 37% 54%; /* Calming Teal #4DB6AC */
-    --primary-foreground: 0 0% 98%; /* White/Light */
-    --secondary: 0 0% 96.1%; /* Default Light Grey */
-    --secondary-foreground: 0 0% 9%; /* Default Dark Grey */
-    --muted: 0 0% 96.1%; /* Default Light Grey */
-    --muted-foreground: 0 0% 45.1%; /* Default Grey */
-    --accent: 16 100% 78%; /* Soft Orange #FFAB91 */
-    --accent-foreground: 0 0% 9%; /* Default Dark Grey for contrast */
-    --destructive: 0 84.2% 60.2%; /* Default Red */
-    --destructive-foreground: 0 0% 98%; /* Default White */
-    --border: 0 0% 89.8%; /* Slightly Darker Grey */
-    --input: 0 0% 89.8%; /* Slightly Darker Grey */
-    --ring: 174 37% 54%; /* Calming Teal #4DB6AC */
-    --chart-1: 174 37% 54%; /* Teal */
-    --chart-2: 16 100% 78%; /* Orange */
-    --chart-3: 210 40% 96.1%; /* Light Blue */
-    --chart-4: 43 74% 66%; /* Yellow */
-    --chart-5: 27 87% 67%; /* Salmon */
-    --radius: 0.5rem;
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
-    --sidebar-primary: 240 5.9% 10%;
-    --sidebar-primary-foreground: 0 0% 98%;
-    --sidebar-accent: 240 4.8% 95.9%;
-    --sidebar-accent-foreground: 240 5.9% 10%;
-    --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    /* Dark Theme Colors (Consider defining a dark theme if needed) */
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 240 10% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 174 37% 54%; /* Calming Teal */
-    --primary-foreground: 0 0% 9%; /* Dark for contrast */
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: 16 100% 78%; /* Soft Orange */
-    --accent-foreground: 0 0% 9%; /* Dark for contrast */
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 174 37% 54%; /* Calming Teal */
-    --chart-1: 174 37% 54%; /* Teal */
-    --chart-2: 16 100% 78%; /* Orange */
-    --chart-3: 210 40% 48%; /* Medium Blue */
-    --chart-4: 43 74% 66%; /* Yellow */
-    --chart-5: 27 87% 67%; /* Salmon */
-    --sidebar-background: 240 5.9% 10%;
-    --sidebar-foreground: 240 4.8% 95.9%;
-    --sidebar-primary: 174 37% 54%;
-    --sidebar-primary-foreground: 0 0% 9%;
-    --sidebar-accent: 240 3.7% 15.9%;
-    --sidebar-accent-foreground: 240 4.8% 95.9%;
-    --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 174 37% 54%;
-  }
+  html { background: var(--page); scroll-behavior: smooth; }
+  body { color: var(--ink); font: 500 1.0625rem/1.6 var(--font-manrope), system-ui, sans-serif; }
+  h1, h2, h3 { text-wrap: balance; }
+  h2 { font-size: 1.5rem; line-height: 1.25; font-weight: 700; letter-spacing: -0.015em; }
+  h3 { font-size: 1.1875rem; font-weight: 700; }
+  p, li { text-wrap: pretty; }
+  a { color: var(--link); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+  strong { font-weight: 700; }
+  :focus-visible, label:has(:focus-visible) { outline: 3px solid var(--link); outline-offset: 3px; }
 }
 
-@layer base {
-  * {
-    @apply border-border;
+@layer components {
+  .logo { flex: none; width: 56px; height: 56px; padding: 4px; color: var(--ink); border-radius: 14px; }
+
+  /* Clay: solid, rounded shapes. Light catches the top left edge inside, and shade gathers at the bottom right. */
+  .clay {
+    border-radius: 36px; padding: clamp(22px, 3vw, 36px); background: var(--clay);
+    box-shadow: 14px 18px 36px var(--drop), 3px 4px 8px var(--drop-near), inset -9px -10px 18px var(--dim), inset 9px 10px 18px var(--lit);
   }
-  body {
-    @apply bg-background text-foreground;
+
+  /* Buttons are puffy until they are pressed or chosen, then they sink in. */
+  .press {
+    display: inline-flex; align-items: center; justify-content: center; gap: 14px; min-height: 50px; padding: 9px 22px;
+    border-radius: 25px; background: var(--up); font-weight: 600; line-height: 1.35; cursor: pointer; transition: box-shadow 0.15s, background 0.15s, translate 0.15s;
+    box-shadow: 5px 7px 14px var(--drop), 1px 2px 3px var(--drop-near), inset -4px -5px 9px var(--dim), inset 4px 4px 8px var(--lit);
   }
+  .press:active, .press[aria-pressed="true"], .press:has(:checked) {
+    translate: 0 2px; background: var(--sunk); color: var(--sunk-ink); box-shadow: inset 5px 6px 11px var(--sunk-dim), inset -4px -4px 8px var(--sunk-lit);
+  }
+  .between { justify-content: space-between; text-align: left; }
+  .pick { flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 2px; padding: 16px 24px; border-radius: 30px; }
+  .result { display: grid; gap: 24px; scroll-margin-top: 16px; }
+  @media (min-width: 64rem) { .result { grid-column: 2; grid-row: 1 / span 2; } }
+  @media (min-width: 64rem) and (min-height: 700px) { .result { position: sticky; top: 16px; } }
+  @media (min-width: 64rem) and (max-height: 900px) { .result { gap: 14px; padding-block: 20px; } .result .ball { width: 24vh; } }
+  details > summary { list-style: none; }
+  details > summary::-webkit-details-marker { display: none; }
+  details > summary::after { content: "+"; font-size: 1.375rem; line-height: 1; }
+  details[open] > summary::after { content: "−"; }
+  .round { flex: none; width: 50px; padding: 0; font-size: 1.375rem; }
+  .main, .jump { background: var(--main); color: var(--on-main); box-shadow: 5px 7px 14px var(--drop), inset -4px -5px 9px var(--main-dim), inset 4px 4px 8px var(--main-lit); }
+  .main:active, .jump:active { background: var(--main); color: var(--on-main); box-shadow: inset 5px 6px 11px var(--main-dim), inset -3px -3px 6px var(--main-lit); }
+  .jump { position: sticky; bottom: 14px; z-index: 5; justify-self: center; }
+
+  input[type="range"] { appearance: none; flex: 1; min-width: 0; height: 48px; background: none; cursor: pointer; border-radius: 24px; }
+  input[type="range"]::-webkit-slider-runnable-track { height: 18px; border-radius: 9px; background: linear-gradient(var(--fill-colour) 0 0) 0 / var(--fill) no-repeat var(--groove); box-shadow: inset 2px 3px 5px var(--sunk-dim), inset -2px -2px 4px var(--sunk-lit); }
+  input[type="range"]::-moz-range-track { height: 18px; border-radius: 9px; background: linear-gradient(var(--fill-colour) 0 0) 0 / var(--fill) no-repeat var(--groove); box-shadow: inset 2px 3px 5px var(--sunk-dim); }
+  input[type="range"]::-webkit-slider-thumb { appearance: none; width: 34px; height: 34px; margin-top: -8px; border-radius: 50%; background: radial-gradient(circle at 34% 30%, var(--knob) 30%, var(--fill-colour) 190%); border: 3px solid var(--fill-colour); box-shadow: 3px 4px 8px var(--drop); }
+  input[type="range"]::-moz-range-thumb { width: 28px; height: 28px; border-radius: 50%; background: var(--knob); border: 3px solid var(--fill-colour); box-shadow: 3px 4px 8px var(--drop); }
+  input.waiting { --fill-colour: var(--bead-dim); }
+
+  /* A clay bowl of clay beads. */
+  .ball { width: min(100%, 290px); aspect-ratio: 1; margin-inline: auto; border-radius: 50%; padding: 12px; background: var(--groove);
+    box-shadow: inset 9px 11px 20px var(--sunk-dim), inset -8px -8px 16px var(--sunk-lit), 0 0 0 7px var(--clay), 8px 10px 22px 6px var(--drop); }
+  .bead { fill: url(#bead); }
+  .bead.maybe { fill: var(--maybe); stroke: var(--yes-edge); stroke-dasharray: 2 1.6; stroke-width: 1; }
+  .bead.yes { fill: url(#yes); stroke: var(--yes-edge); stroke-width: 0.9; }
+
+  .scale { position: relative; display: flex; gap: 4px; margin: 16px 0 12px; }
+  .scale i { height: 18px; border-radius: 9px; background: var(--bead); box-shadow: inset -2px -3px 5px var(--dim), inset 2px 2px 4px var(--sunk-lit); }
+  .scale i.mid { background: var(--yes); }
+  .scale i.top { background: var(--top); }
+  .scale b { position: absolute; top: 50%; width: 30px; height: 30px; translate: -50% -50%; border-radius: 50%; background: var(--knob); border: 6px solid var(--main); box-shadow: 3px 4px 8px var(--drop); transition: left 0.45s ease; }
+  .bar { height: 14px; margin-top: 6px; border-radius: 9px; background: var(--groove); overflow: hidden; box-shadow: inset 2px 2px 4px var(--sunk-dim); }
+  .bar i { display: block; height: 100%; border-radius: 9px; background: var(--fill-colour); box-shadow: inset -2px -3px 4px #0000002e, inset 2px 2px 3px #ffffff59; transition: width 0.45s ease; }
+
+  .dots { display: grid; gap: 10px; margin-top: 16px; padding-left: 1.2em; list-style: disc; }
+  .dots li::marker { color: var(--logo); }
+  .urgent { margin-top: 18px; padding: 16px 20px; border-radius: 24px; background: var(--warn); color: #27425b; box-shadow: 4px 6px 12px var(--drop-near), inset -4px -5px 9px var(--warn-dim), inset 4px 4px 8px var(--warn-lit); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
 }

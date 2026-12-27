@@ -1,127 +1,47 @@
-"use client";
+import { Check } from "@/components/Check";
+import { Header } from "@/components/Header";
+import { Source } from "@/components/Source";
 
-import React, { useState, useCallback, useEffect } from 'react';
-import HealthInputForm, { type HealthInputFormData } from "@/components/health-input-form";
-import PredictionResults from "@/components/prediction-results";
-import { interpretSymptoms } from "@/ai/flows/interpret-symptoms";
-import { generateRecommendations } from "@/ai/flows/generate-recommendations";
-import { useToast } from "@/hooks/use-toast";
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+const page = "mx-auto w-[min(1160px,100%-32px)]";
 
-// Define the structure for prediction results state
-interface PredictionState {
-  predictionResult: string;
-  riskFactors: string;
-  interpretedSymptoms?: string;
-  recommendations?: string;
-}
-
-export default function Home() {
-  const [predictionData, setPredictionData] = useState<PredictionState | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
-  const { toast } = useToast();
-
-  // State to manage hydration avoidance for initial render
-  const [isClient, setIsClient] = useState(false);
-  useEffect(() => {
-    setIsClient(true);
-  }, []);
-
-  const handleFormSubmit = useCallback(async (data: HealthInputFormData) => {
-    setIsLoading(true);
-    setPredictionData(null); // Clear previous results
-
-    try {
-      // Step 1: Interpret Symptoms using GenAI
-      const interpretationResult = await interpretSymptoms({
-        medicalHistory: data.medicalHistory,
-        currentSymptoms: data.currentSymptoms,
-      });
-      const interpretedSymptoms = interpretationResult.interpretedSymptoms;
-
-      // Step 2: Simulate ML Prediction (Replace with actual ML model call)
-      // This is a placeholder. In a real app, you'd call your Python backend
-      // which hosts the sklearn/TensorFlow model.
-      // The model would take processed input (potentially guided by interpretation)
-      // and return a prediction and contributing factors.
-      const mockPrediction = () => {
-        // Simulate varying results based on input length or keywords
-        const combinedLength = data.medicalHistory.length + data.currentSymptoms.length;
-        const hasRiskKeywords = /diabetes|heart|pressure|sugar|chest pain/i.test(data.currentSymptoms);
-
-        if (hasRiskKeywords && combinedLength > 100) {
-          return { result: "High Risk (78%)", factors: "Based on reported symptoms like chest pain and medical history length suggesting complexity." };
-        } else if (combinedLength > 50 || hasRiskKeywords) {
-          return { result: "Medium Risk (45%)", factors: "Potential risk factors detected in symptoms or history." };
-        } else {
-          return { result: "Low Risk (15%)", factors: "No significant immediate risk factors identified." };
-        }
-      };
-      const { result: predictionResult, factors: riskFactors } = mockPrediction();
-
-
-      // Step 3: Generate Recommendations using GenAI
-      const recommendationResult = await generateRecommendations({
-        predictionResult: predictionResult,
-        riskFactors: riskFactors,
-        patientId: 'user_001', // Replace with actual user ID if available
-      });
-      const recommendations = recommendationResult.recommendations;
-
-
-      // Update state with all results
-      setPredictionData({
-          predictionResult,
-          riskFactors,
-          interpretedSymptoms,
-          recommendations,
-       });
-
-
-    } catch (error) {
-      console.error("Error during prediction process:", error);
-      toast({
-        title: "Error",
-        description: "Failed to get prediction. Please try again.",
-        variant: "destructive",
-      });
-      setPredictionData(null); // Clear data on error
-    } finally {
-      setIsLoading(false);
-    }
-  }, [toast]);
-
-
- // Avoid rendering the form until the client has hydrated
-  if (!isClient) {
-    return (
-       <div className="flex flex-col items-center space-y-8 w-full max-w-2xl">
-          <Card className="w-full animate-pulse">
-             <CardHeader>
-                 <div className="h-8 bg-muted rounded w-1/2"></div>
-                  <div className="h-4 bg-muted rounded w-3/4 mt-2"></div>
-             </CardHeader>
-             <CardContent className="space-y-4">
-                 <div className="h-20 bg-muted rounded"></div>
-                 <div className="h-20 bg-muted rounded"></div>
-                 <div className="h-10 bg-primary/50 rounded mt-6"></div>
-             </CardContent>
-          </Card>
-       </div>
-    );
-  }
-
-
+export default function Page() {
   return (
-    <div className="flex flex-col items-center space-y-8 w-full">
-       {/* Hero/Title Section */}
-       <div className="text-center mb-8">
-           <h1 className="text-4xl font-bold text-primary mb-2">HealthWise</h1>
-           <p className="text-lg text-muted-foreground">Your personal AI health risk predictor.</p>
-       </div>
+    <>
+      <Header />
+      <main className={page}>
+        <h1 className="max-w-[20ch] text-[clamp(2.1rem,5vw,3.6rem)] leading-[1.08] font-bold tracking-tight">Know your risk before you feel it</h1>
+        <p className="mt-4 max-w-[56ch] text-lg text-(--muted)">
+          Three quick checks for type 2 diabetes, heart disease and stroke, and kidney disease. You don&apos;t need a blood test, and your answers stay on this device.
+        </p>
+        <Check />
+      </main>
 
-      <HealthInputForm onSubmit={handleFormSubmit} isLoading={isLoading} />
-      <PredictionResults results={predictionData} isLoading={isLoading} />
-    </div>
+      <footer className={`${page} mt-14 border-t border-(--line) pt-10 pb-12`}>
+        <h2 id="accuracy" className="scroll-mt-6">How accurate is this?</h2>
+        <p className="mt-3 max-w-[70ch]">These checks can&apos;t diagnose you. They only estimate your risk. You can score low and still get ill, or score high and stay well, so see a doctor if something worries you.</p>
+        <div className="mt-6 grid gap-8 md:grid-cols-3">
+          <div>
+            <h3>Type 2 diabetes</h3>
+            <p className="mt-2 text-(--muted)">
+              <Source href="https://pmc.ncbi.nlm.nih.gov/articles/PMC6887494/">In Norway</Source>, about 14 in 100 people who scored 15 or more were on diabetes medicine within 10 years. That&apos;s far fewer than the 33 or more shown here. And of everyone who ended up on it, 62 in 100 had scored under 15.
+            </p>
+          </div>
+          <div>
+            <h3>Heart and stroke</h3>
+            <p className="mt-2 text-(--muted)">
+              Take one person who had a heart or artery problem and one who didn&apos;t. <Source href="https://pubmed.ncbi.nlm.nih.gov/29045312/">In a study of 11,601 Americans</Source>, this check gave the first person the higher risk about 75 times in 100 for women and 67 for men. Guessing would get 50.
+            </p>
+          </div>
+          <div>
+            <h3>Chronic kidney disease</h3>
+            <p className="mt-2 text-(--muted)">
+              <Source href="https://pubmed.ncbi.nlm.nih.gov/17325299/">In the original American study</Source>, it caught about 9 in 10 people with chronic kidney disease. But only about 1 in 5 people with a high score really had it.
+            </p>
+          </div>
+        </div>
+        <p className="mt-8 max-w-[70ch]">The tests were built in Finland and the United States, so they may be less accurate for people from other places and backgrounds. They aren&apos;t meant for anyone under 18 or pregnant.</p>
+        <p className="mt-3 max-w-[70ch] text-(--muted)">HealthWise gives general information, not medical advice. Everything is worked out in your browser, and your answers aren&apos;t saved or sent.</p>
+      </footer>
+    </>
   );
 }
