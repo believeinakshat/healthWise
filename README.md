@@ -6,6 +6,8 @@
 
 > General information, not a diagnosis or medical advice.
 
+The idea, the steps, the colours and the tools: [how it was made](docs/how-it-was-made.md).
+
 ## The checks
 
 | Check | Questions | Published method |
