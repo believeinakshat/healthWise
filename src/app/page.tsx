@@ -1,14 +1,17 @@
 import { Check } from "@/components/Check";
 import { Header } from "@/components/Header";
+import { Logo } from "@/components/Logo";
+import { CardOr } from "@/components/Play";
 import { Source } from "@/components/Source";
 
 const page = "mx-auto w-[min(1160px,100%-32px)]";
 
 export default function Page() {
   return (
-    <>
+    <CardOr>
       <Header />
-      <main className={page}>
+      <main className={`${page} relative`}>
+        <Logo className="watermark hero" />
         <h1 className="max-w-[20ch] text-[clamp(2.1rem,5vw,3.6rem)] leading-[1.08] font-bold tracking-tight">Know your risk before you feel it</h1>
         <p className="mt-4 max-w-[56ch] text-lg text-(--muted)">
           Three quick checks for type 2 diabetes, heart disease and stroke, and kidney disease. You don&apos;t need a blood test, and your answers stay on this device.
@@ -41,7 +44,8 @@ export default function Page() {
         </div>
         <p className="mt-8 max-w-[70ch]">The tests were built in Finland and the United States, so they may be less accurate for people from other places and backgrounds. They aren&apos;t meant for anyone under 18 or pregnant.</p>
         <p className="mt-3 max-w-[70ch] text-(--muted)">HealthWise gives general information, not medical advice. Everything is worked out in your browser, and your answers aren&apos;t saved or sent.</p>
+        <Logo className="watermark foot" />
       </footer>
-    </>
+    </CardOr>
   );
 }
