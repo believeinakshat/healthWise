@@ -6,7 +6,7 @@ const path = process.env.HEALTHWISE_PATH;
 const nextConfig: NextConfig = {
   output: "export",
   ...(path && { basePath: path }),
-  env: { NEXT_PUBLIC_HOME: path ? "/" : "https://believeinakshat.vercel.app" },
+  env: { NEXT_PUBLIC_HOME: path ? "/#project-healthwise" : "https://believeinakshat.vercel.app" },
 };
 
 export default nextConfig;
