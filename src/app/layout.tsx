@@ -1,36 +1,23 @@
-import type {Metadata} from 'next';
-import {Geist, Geist_Mono} from 'next/font/google';
-import './globals.css';
-import { Toaster } from "@/components/ui/toaster";
+import type { Metadata, Viewport } from "next";
+import { Manrope } from "next/font/google";
+import "./globals.css";
 
-const geistSans = Geist({
-  variable: '--font-geist-sans',
-  subsets: ['latin'],
-});
-
-const geistMono = Geist_Mono({
-  variable: '--font-geist-mono',
-  subsets: ['latin'],
-});
+const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope" });
 
 export const metadata: Metadata = {
-  title: 'HealthWise',
-  description: 'AI-Powered Health Prediction App',
+  title: "HealthWise: check your risk of diabetes, heart disease and kidney disease",
+  description: "Three quick checks, scored with published medical questionnaires. Your answers never leave your device.",
 };
+export const viewport: Viewport = { themeColor: [{ media: "(prefers-color-scheme: dark)", color: "#17263a" }, { color: "#e8e4f7" }] };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+// Picks light or dark before the first paint. The key is shared with the portfolio.
+const pickTheme = `try{var t=localStorage.getItem('theme')}catch(e){}if(t!=='light'&&t!=='dark')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t`;
+
+export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        <main className="min-h-screen flex flex-col items-center justify-center p-4 md:p-8 lg:p-12">
-         {children}
-        </main>
-        <Toaster />
-      </body>
+    <html lang="en" className={manrope.variable} suppressHydrationWarning>
+      <head><script dangerouslySetInnerHTML={{ __html: pickTheme }} /></head>
+      <body>{children}</body>
     </html>
   );
 }
