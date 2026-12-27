@@ -1,0 +1,52 @@
+"use client";
+
+import { useSyncExternalStore } from "react";
+import { Mark } from "./Mark";
+
+const BELIEVE_IN =
+  "M0 0H28A22.22 22.22 0 0 1 50.22 22.22V22.22A22.22 22.22 0 0 1 28 44.44H0ZM17 14V30.44H25A8.22 8.22 0 0 0 33.22 22.22V22.22A8.22 8.22 0 0 0 25 14ZM0 30.44H30.22A23.78 23.78 0 0 1 54 54.22V54.22A23.78 23.78 0 0 1 30.22 78H0ZM17 44.44V64H27.22A9.78 9.78 0 0 0 37 54.22V54.22A9.78 9.78 0 0 0 27.22 44.44ZM59 0L99 0L99 9L72 9L72 14L94.2 14L94.2 23L72 23L72 28L99 28L99 37L59 37ZM104 0L117 0L117 27L140 27L140 37L104 37ZM145 0L160 0L160 37L145 37ZM59 42L97 42L97 51L72 51L72 55.5L92.44 55.5L92.44 64.5L72 64.5L72 69L97 69L97 78L59 78ZM99 42L114.12 42L127 60.5L139.88 42L155 42L135.68 78L118.32 78ZM160 42L200 42L200 51L173 51L173 55.5L195.2 55.5L195.2 64.5L173 64.5L173 69L200 69L200 78L160 78ZM0 83L14 83L14 117L0 117ZM19 83L32.8 83L44 104.76L44 83L56 83L56 117L42.2 117L31 95.24L31 117L19 117Z";
+const AKSHAT =
+  "M57 150L76.58 83L96.42 83L116 150L98.72 150L94.61 134.2L78.39 134.2L74.28 150ZM86.5 103L81.25 123.2L91.75 123.2ZM119 83L133 83L133 150L119 150ZM133 112.82L140.1 83L159 83L142.36 114.49L159 150L142.2 150L136.12 123.2L133 127.22ZM0 122L17 122L17 153L35 153L35 122L52 122L52 200L35 200L35 169L17 169L17 200L0 200ZM57 200L83.46 155L104.54 155L131 200L112.64 200L105.58 191L82.42 191L75.36 200ZM94 176.25L89.49 182L98.51 182ZM134 155L200 155L200 169L176 169L176 200L158 200L158 169L134 169Z";
+const LETTER_S = "M200 90.5H181.5A11 13 0 0 0 181.5 116.5H181.5A11 13 0 0 1 181.5 142.5H163";
+
+const html = () => document.documentElement;
+const watchTheme = (changed: () => void) => {
+  const watch = new MutationObserver(changed);
+  watch.observe(html(), { attributes: true, attributeFilter: ["data-theme"] });
+  return () => watch.disconnect();
+};
+
+export function Header() {
+  const dark = useSyncExternalStore(watchTheme, () => html().dataset.theme === "dark", () => false);
+
+  const toggle = () => {
+    const next = dark ? "light" : "dark";
+    html().dataset.theme = next;
+    try {
+      localStorage.setItem("theme", next);
+    } catch {
+      // Storage can be blocked. The theme still changes for this visit.
+    }
+  };
+
+  return (
+    <header className="mx-auto mb-10 flex w-[min(1160px,100%-32px)] items-center gap-4 pt-5">
+      <a className="logo" href={process.env.NEXT_PUBLIC_HOME} aria-label="Believe in Akshat, back to the portfolio" title="Back to the portfolio">
+        <svg viewBox="0 0 200 200" aria-hidden="true">
+          <path fill="currentColor" d={BELIEVE_IN} />
+          <path fill="var(--logo)" d={AKSHAT} />
+          <path fill="none" stroke="var(--logo)" strokeWidth="15" d={LETTER_S} />
+          <circle fill="var(--logo)" cx="183" cy="18.5" r="17" />
+        </svg>
+      </a>
+      <span className="flex items-center gap-2.5 text-xl font-bold"><Mark />HealthWise</span>
+      <button type="button" className="press round ml-auto" onClick={toggle} aria-label={dark ? "Switch to light mode" : "Switch to dark mode"} title={dark ? "Light mode" : "Dark mode"}>
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          {dark
+            ? <><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4" /></>
+            : <path d="M20.5 14.2A8.6 8.6 0 0 1 9.8 3.5a8.6 8.6 0 1 0 10.7 10.7Z" />}
+        </svg>
+      </button>
+    </header>
+  );
+}

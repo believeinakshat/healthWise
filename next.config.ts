@@ -1,23 +1,12 @@
-import type {NextConfig} from 'next';
+import type { NextConfig } from "next";
+
+// Set by `npm run export`, when HealthWise becomes a folder inside another website.
+const path = process.env.HEALTHWISE_PATH;
 
 const nextConfig: NextConfig = {
-  /* config options here */
-  typescript: {
-    ignoreBuildErrors: true,
-  },
-  eslint: {
-    ignoreDuringBuilds: true,
-  },
-  images: {
-    remotePatterns: [
-      {
-        protocol: 'https',
-        hostname: 'picsum.photos',
-        port: '',
-        pathname: '/**',
-      },
-    ],
-  },
+  output: "export",
+  ...(path && { basePath: path }),
+  env: { NEXT_PUBLIC_HOME: path ? "/" : "https://believeinakshat.vercel.app" },
 };
 
 export default nextConfig;
