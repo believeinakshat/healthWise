@@ -13,5 +13,7 @@ if (existsSync(target) && readdirSync(target).length && !existsSync(resolve(targ
 
 execSync("npx next build", { stdio: "inherit", env: { ...process.env, HEALTHWISE_PATH: `/${basename(target)}` } });
 rmSync(target, { recursive: true, force: true });
-cpSync("out", target, { recursive: true });
+// Only index.html and what it loads. The rest is for sites that Next.js serves itself.
+const unused = (name) => name.endsWith(".txt") || name.startsWith("_not-found") || name === "404.html";
+cpSync("out", target, { recursive: true, filter: (from) => !unused(basename(from)) });
 console.log(`Copied to ${target}`);

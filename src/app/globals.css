@@ -88,6 +88,30 @@
   .bar { height: 14px; margin-top: 6px; border-radius: 9px; background: var(--groove); overflow: hidden; box-shadow: inset 2px 2px 4px var(--sunk-dim); }
   .bar i { display: block; height: 100%; border-radius: 9px; background: var(--fill-colour); box-shadow: inset -2px -3px 4px #0000002e, inset 2px 2px 3px #ffffff59; transition: width 0.45s ease; }
 
+  /* The logo again, faint, and never behind text. */
+  .watermark { color: var(--ink); opacity: 0.16; pointer-events: none; }
+  .watermark.hero { display: none; }
+  .watermark.foot { width: 110px; height: 110px; margin: 36px auto 0; }
+  @media (min-width: 64rem) {
+    .watermark.hero { display: block; position: absolute; top: -12px; right: 24px; width: 220px; height: 220px; }
+    .watermark.foot { display: none; }
+  }
+
+  /* The small game inside the portfolio card. */
+  .in-card .page { display: none; }
+  .play { position: relative; display: flex; flex-direction: column; justify-content: center; gap: 14px; min-height: 100vh; padding: 16px; background: var(--clay); font-size: 0.9375rem; line-height: 1.45; }
+  .play .press { min-height: 44px; padding: 6px 15px; border-radius: 22px; }
+  .play-table { display: grid; gap: 16px; }
+  .play .ball { width: 150px; padding: 8px; }
+  .play-says { min-height: 4.4em; padding-right: 60px; }
+  .play .watermark { position: absolute; right: 14px; bottom: 14px; width: 48px; height: 48px; opacity: 0.4; }
+  @media (min-width: 500px) {
+    .play { gap: 20px; padding: 22px 26px; font-size: 1rem; }
+    .play .press { padding-inline: 20px; }
+    .play-table { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); gap: 28px; align-items: center; }
+    .play .ball { width: min(100%, 210px); }
+  }
+
   .dots { display: grid; gap: 10px; margin-top: 16px; padding-left: 1.2em; list-style: disc; }
   .dots li::marker { color: var(--logo); }
   .urgent { margin-top: 18px; padding: 16px 20px; border-radius: 24px; background: var(--warn); color: #27425b; box-shadow: 4px 6px 12px var(--drop-near), inset -4px -5px 9px var(--warn-dim), inset 4px 4px 8px var(--warn-lit); }
