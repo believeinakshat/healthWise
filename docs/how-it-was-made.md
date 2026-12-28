@@ -46,7 +46,6 @@ Soft clay shapes that sink in when you press them. The logo is a ribbon folded i
 
 - **Built with:** Next.js, React, TypeScript, Tailwind CSS
 - **Medical scores:** FINDRISC, Framingham 2008, SCORED
-- **AI assistant:** Claude Code
 
 ## Skills it took
 
